@@ -51,7 +51,7 @@ Run the tests
 npx t3st
  ```   
 
-Continuously re-run the tests when any code changes
+Use Node’s watch mode to rerun tests when loaded test files or their imports change
 ```
 npx t3st -w
 ```
