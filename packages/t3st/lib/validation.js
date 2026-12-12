@@ -1,4 +1,3 @@
-import path from 'node:path'
 import { flatn, is_plain_object } from './object.js'
 
 class ValidationError extends Error {
@@ -30,8 +29,8 @@ const error_origin = (error, origin = []) => {
     const err_stack = stack.split('\n').slice(1)
     // TODO test behaviour if non-standard Error.prototype.stack is undefined
 
-    const path_lib = path.join('t3st', 'lib')
-    const path_bin = path.join('t3st', 'bin')
+    const path_lib = new URL('./', import.meta.url).href
+    const path_bin = new URL('../bin/', import.meta.url).href
 
     const more_helpful_frames = (frames) => frames
         .filter(src => !src.includes(path_lib))
