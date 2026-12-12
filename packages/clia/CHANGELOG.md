@@ -1,3 +1,7 @@
+### 2026.12.13
+
+* Point the README example at t3st in the shared repository.
+
 ### 2026.12.12
 
 * Use native ESM with a default export. Requires Node.js 22 or newer.
