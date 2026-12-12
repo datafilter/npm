@@ -46,6 +46,17 @@ for (const pkg of ordered) {
         continue
     }
 
+    for (const [name, range] of Object.entries(pkg.dependencies ?? {})) {
+        const dependency = by_name.get(name)
+        if (!dependency || affected.includes(dependency)) continue
+
+        try {
+            execFileSync('npm', ['view', `${name}@${range}`, 'version', '--json', '--prefer-online'], { stdio: 'pipe' })
+        } catch (error) {
+            throw new Error(`Could not verify the registry dependency ${name}@${range} for ${release}. Publish it first.`, { cause: error })
+        }
+    }
+
     console.log(`Publishing ${release}`)
     try {
         execFileSync('npm', ['publish', '--workspace', pkg.name, '--access', 'public'], { stdio: 'inherit' })
