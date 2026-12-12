@@ -3,7 +3,7 @@
 Command line arguments parser. Similar to [command-line-args](https://www.npmjs.com/package/command-line-args), [getopts](https://www.npmjs.com/package/getopts) and [nopt](https://www.npmjs.com/package/nopt), but quite smaller with less files and jokes.
 
 Like the other parsers, clia follows the same syntax conventions documented in [design docs](https://github.com/datafilter/npm/blob/main/packages/clia/notes.md) with [lots of tests/examples here](
-https://github.com/datafilter/npm/tree/main/packages/clia/tests). 
+https://github.com/datafilter/npm/tree/main/packages/clia/tests).
 
 
 ## usage
