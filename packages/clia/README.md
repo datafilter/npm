@@ -59,4 +59,4 @@ Inline assignments split at the first `=`. For example, `--store=` sets `arg.sto
 
 ## example
 
-An example of where clia is used to parse command line arguments, with "autocomplete" _(`Cli option not found. Did you mean ___`)_ can be found [here](https://github.com/datafilter/t3st/blob/main/bin/parse.js)
+An example of where clia is used to parse command line arguments, with "autocomplete" _(`Cli option not found. Did you mean ___`)_ can be found [here](https://github.com/datafilter/npm/blob/main/packages/t3st/bin/parse.js)

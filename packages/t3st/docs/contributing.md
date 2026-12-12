@@ -1,13 +1,14 @@
 # Fork / Play
 
-The main part of the test framework is in [this file on github](https://github.com/datafilter/t3st/blob/master/lib/validation.js). Most of the code in the project are tests to test the test framework.
+The main part of the test framework is in [this file on github](../lib/validation.js). Most of the code in the project are tests to test the test framework.
 
 Run the tests that test the test framework:
 
 ```
-git clone https://github.com/datafilter/t3st.git
-cd t3st
-npm test
+git clone https://github.com/datafilter/npm.git
+cd npm
+npm ci
+npm test --workspace t3st
 ```
 
 Show live tests: Open with a terminal in the project dir and run:
@@ -72,9 +73,9 @@ Create a complete summary from a group of test results. Only the interesting bit
             "skipFiles": [
                 "<node_internals>/**"
             ],
-            "program": "${workspaceFolder}/t3st/bin/cli.js",
-            "args": ["${workspaceFolder}/t3st"]
-            // "cwd": "${workspaceFolder}/t3st"
+            "program": "${workspaceFolder}/packages/t3st/bin/cli.js",
+            "args": ["${workspaceFolder}/packages/t3st"]
+            // "cwd": "${workspaceFolder}/packages/t3st"
         }
     ]
 }
