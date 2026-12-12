@@ -1,4 +1,4 @@
-module.exports = ({ test, equal, check }) => {
+export default ({ test, equal, check }) => {
 
     const equal_chain_tests = [
         test("true equal returns true",

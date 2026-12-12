@@ -1,4 +1,4 @@
-const clia = require('clia')
+import clia from 'clia'
 
 const find_closest_command = (command, alias) => {
     const c = new Set([...command])
@@ -17,7 +17,7 @@ const build_config = (args) => {
 
     const conf = clia(args, alias)
 
-    if (conf.plain.length && !conf.errors) {
+    if (args[0] && !args[0].startsWith('-') && !conf.errors) {
         const [command, ...options] = args
 
         const expected_commands = alias.concat(alias.map(a => a[0]))
@@ -35,7 +35,7 @@ const build_config = (args) => {
     else return conf
 }
 
-module.exports = (args) => {
+export default (args) => {
 
     const conf = build_config(args)
 

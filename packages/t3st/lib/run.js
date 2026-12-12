@@ -1,18 +1,13 @@
-const { report } = require('./report')
-
-const url = require('url')
-
-const { basename } = require('path')
-
-// todo change to static import when t3st is converted to .mjs
-const esmjs = import('./esmjs.mjs')
+import { report } from './report.js'
+import { basename } from 'node:path'
+import { import_esm, jsmodule } from './esmjs.mjs'
 
 // TODO create version (or extract logic) of run so that:
 // you can have a stand-alone test file that can be run as:
 // node my-test-file.js
 // that also accepts some of the cli options, eg --silent, --noisy.
 
-module.exports = (validation, io) =>
+export default (validation, io) =>
     async (
         {
             test_dir,
@@ -31,17 +26,13 @@ module.exports = (validation, io) =>
                     .filter(line => !line.includes(err))
                     .join("\n")
 
-        const { jsmodule } = await esmjs
-
         const test_inject = { jsmodule, ...validation }
 
         const test_file = async (file_path) => {
             try {
-                const file_href = url.pathToFileURL(file_path).href
-
-                const test_module = await import(file_href)
+                const test_module = await import_esm(file_path)
                 const test = test_module.default
-                return test(test_inject)
+                return await test(test_inject)
             } catch (err) {
                 return {
                     description: `Error in file : ${file_path}`,

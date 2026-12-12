@@ -8,13 +8,13 @@ npm install t3st
 
 ### (2/4) - Create an entrypoint file & test directory
 
-Eg. `test.js` and `/tests` in this quickstart. (Choose other names if you like)
+Eg. `test.mjs` and `/tests` in this quickstart. (Choose other names if you like)
 
-Put this in a new file called `test.js`
+Put this in a new file called `test.mjs`
 
 ```javascript
-const { run } = require('t3st')
-run('./tests')
+import { run } from 't3st'
+await run({ test_dir: './tests' })
 ```
 and create the directory
 
@@ -24,11 +24,11 @@ mkdir tests
 
 ### (3/4) Add a test in the test directory
 
-Paste this code into a new file under `tests/demo.js`:
+Paste this code into a new file under `tests/demo.mjs`:
 
 ```javascript
-module.exports = async ({ test, equal, check }) => [
-    test("hello world", 1 > 0)
+export default async ({ test, equal, check }) => [
+    test("hello world", () => equal(1 > 0, true))
     , test("equal compares values with ===", () => {
         const five = 2 + 3
         equal(5, five)
@@ -41,5 +41,5 @@ module.exports = async ({ test, equal, check }) => [
 Call the entrypoint
 
 ```bash
-node test.js
+node test.mjs
 ```

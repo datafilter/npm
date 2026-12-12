@@ -1,4 +1,4 @@
-module.exports = async ({ test, equal, check, throws }) => [
+export default async ({ test, equal, check, throws }) => [
 
     // Hello World
     test("passing in a function runs it", () => console.log('spooky side-effect'))

@@ -1,1 +1,1 @@
-module.exports = `Watching for changes.. Press ctrl + c to exit.`
+export default `Watching for changes.. Press ctrl + c to exit.`

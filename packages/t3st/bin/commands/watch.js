@@ -1,8 +1,8 @@
-const { spawn, execSync } = require("child_process")
+import { spawn, execSync } from 'node:child_process'
+import { join } from 'node:path'
+import watch_header from './watch_msg.js'
 
 const shell = (cmd) => execSync(cmd) + ''
-
-const watch_header = require('./watch_msg')
 
 let perf_message = ``
 
@@ -15,7 +15,7 @@ const check_packages = () => {
 
     const is_package_installed = (pkg_end) => installed_packages.some(l => l.endsWith(pkg_end))
 
-    const pkg_end = (pkg) => require('path').join('node_modules', pkg).replace(/\\/g, '/')
+    const pkg_end = (pkg) => join('node_modules', pkg).replace(/\\/g, '/')
 
     const recommend = (pkg) =>
         is_package_installed(pkg_end(pkg))
@@ -40,7 +40,7 @@ const rebuild_args = (conf) => {
     return `${args} ${opts}`
 }
 
-module.exports = (conf) => {
+export default (conf) => {
 
     console.log('Starting watch mode..')
 

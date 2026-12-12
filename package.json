@@ -1,0 +1,11 @@
+{
+  "name": "datafilter-npm",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "lint": "npm run lint --workspaces",
+    "test": "npm test --workspaces"
+  }
+}

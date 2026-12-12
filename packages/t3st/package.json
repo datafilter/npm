@@ -1,22 +1,21 @@
 {
   "name": "t3st",
-  "version": "2024.5.28",
+  "version": "2026.12.12",
   "description": "A minimal javascript test framework",
   "files": [
     "/bin",
     "/lib",
     "index.js"
   ],
-  "main": "index.js",
   "bin": "./bin/cli.js",
   "scripts": {
     "test": "(node bin/cli.js) && (node bin/cli.js --dir tests-external/tests)",
-    "lint": "npx eslint@9 . --ignore-pattern '**/invalid_javascript.js'",
-    "push": "npm run lint && npm run test && git push"
+    "lint": "oxlint ."
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/datafilter/t3st.git"
+    "url": "git+https://github.com/datafilter/npm.git",
+    "directory": "packages/t3st"
   },
   "keywords": [
     "testing",
@@ -27,10 +26,20 @@
   "author": "datafilter",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/datafilter/t3st/issues"
+    "url": "https://github.com/datafilter/npm/issues"
   },
-  "homepage": "https://github.com/datafilter/t3st#readme",
+  "homepage": "https://github.com/datafilter/npm/tree/main/packages/t3st#readme",
   "dependencies": {
-    "clia": "^2020.8.11"
+    "clia": "^2026.12.12"
+  },
+  "type": "module",
+  "exports": {
+    "import": "./index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "oxlint": "^1.97.0"
   }
 }

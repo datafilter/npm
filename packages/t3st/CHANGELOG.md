@@ -1,3 +1,8 @@
+### 2026.12.12
+
+* Require Node.js 22 and use native ES modules for the API, CLI, and test files.
+* Generate ESM tests and use the updated clia package.
+
 ### change type: f / x / m / p
 * **f**eature
 * fi**x**

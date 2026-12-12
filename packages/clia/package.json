@@ -12,7 +12,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/datafilter/clia.git"
+    "url": "git+https://github.com/datafilter/npm.git",
+    "directory": "packages/clia"
   },
   "keywords": [
     "cli",
@@ -24,9 +25,9 @@
   "author": "datafilter",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/datafilter/clia/issues"
+    "url": "https://github.com/datafilter/npm/issues"
   },
-  "homepage": "https://github.com/datafilter/clia#readme",
+  "homepage": "https://github.com/datafilter/npm/tree/main/packages/clia#readme",
   "devDependencies": {
     "oxlint": "^1.97.0"
   },

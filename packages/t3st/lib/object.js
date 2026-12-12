@@ -16,7 +16,7 @@ const flatn = (obj, flat = Object.create(null), name) => {
         : name ? { [name]: obj, ...flat } : obj
 }
 
-module.exports = {
+export {
     is_plain_object,
     flatn
 }

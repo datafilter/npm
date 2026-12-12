@@ -89,7 +89,7 @@ const _more =
                         test, equal, check
 `
 
-module.exports = (_topic) => {
+export default (_topic) => {
     // const info = !topic && usage || topic === 'more' && more ||
     //     `Topic "${topic}" is not a help topic.\n${more}`
     const info = usage

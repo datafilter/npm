@@ -1,6 +1,7 @@
-module.exports = ({ test, equal, check }) => {
+import { report } from '../lib/report.js'
 
-    const { report } = require('../lib/report')
+export default ({ test, equal, check }) => {
+
     const report_silent = (results) => report({ results, silent: true })
 
     const results_empty = []

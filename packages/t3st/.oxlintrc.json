@@ -1,0 +1,8 @@
+{
+  "ignorePatterns": ["**/invalid_javascript.js", "**/commonjs/**"],
+  "categories": { "correctness": "off" },
+  "rules": {
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+    "prefer-const": "error"
+  }
+}

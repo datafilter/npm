@@ -1,4 +1,4 @@
-module.exports = ({ test, throws, equal, check }) => [
+export default ({ test, throws, equal, check }) => [
     throws("equal undefined suggests equal.undefined function",
         () => equal(1, {}.nothing)
         , err => check(err.message, (m) => m.includes("equal.undefined"))

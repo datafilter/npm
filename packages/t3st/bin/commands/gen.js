@@ -1,6 +1,6 @@
 
-const fs = require('fs')
-const path = require('path')
+import fs from 'node:fs'
+import path from 'node:path'
 
 const usage = `Required name.
 Usage: npx t3st gen <test filename>
@@ -9,21 +9,21 @@ Usage: npx t3st gen <test filename>
        Without --ref option, only a test file is created, in the /tests directory.
        With the --ref option, a file, and a test file is created.
        
-       If the filename has no extension it is appended with .js
+       If the filename has no extension it is appended with .mjs
 `
 
 // todo instead of text use test that is part of t3st tests.
 // eg, demo.mjs
 
-const source_test = `module.exports = async ({ test, throws, equal, check, jsmodule }) => {
+const source_test = `<<replace>>
 
-    <<replace>>
+export default async ({ test, throws, equal, check, jsmodule }) => {
 
     return [
         test("description", () => {
             equal(2, 1 + 1)
             check(1, 1 + 1, (a, b) => a + b == 3)
-        }),
+        })
         , throws("expects erros to be thrown", () => {
             throw 'uncomment this line to cause failing test'
         })
@@ -32,14 +32,10 @@ const source_test = `module.exports = async ({ test, throws, equal, check, jsmod
         })]
 }`
 
-const source_new = `const fun = () => true
-
-module.exports = { 
-    fun
-}
+const source_new = `export default () => true
 `
 
-module.exports = (display, filename, is_ref = false) => {
+export default (display, filename, is_ref = false) => {
 
     if (!filename) {
         display.log(usage)
@@ -47,7 +43,7 @@ module.exports = (display, filename, is_ref = false) => {
         return
     }
 
-    const filename_with_ext = filename.includes('.') ? filename : filename + '.js'
+    const filename_with_ext = filename.includes('.') ? filename : filename + '.mjs'
     // regex: remove leading / and \ slashes
     const file_path = path.normalize(filename_with_ext).replace(/^\/+/g, '').replace(/^\\+/g, '')
 
@@ -70,13 +66,12 @@ module.exports = (display, filename, is_ref = false) => {
             .map(_ => '../')
             .join('')
 
-    const require_path = root_path + absolute_path
+    const import_path = root_path + absolute_path
 
     const test_content = is_ref
         ? source_test.replace(`<<replace>>`,
-            `const ${path.basename(file_path, path.extname(file_path))
-            } = require('${require_path}')`)
-        : source_test.replace(`<<replace>>`, `// const unit = require('...')`)
+            `import unit from ${JSON.stringify(import_path)}`)
+        : source_test.replace(`<<replace>>`, `// import unit from './example.mjs'`)
 
     fs.mkdirSync(path.dirname(test_path), { recursive: true });
     create_file(test_path, test_content)

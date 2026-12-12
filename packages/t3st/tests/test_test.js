@@ -1,4 +1,4 @@
-module.exports = ({ test, equal, check }) => {
+export default ({ test, equal, check }) => {
     return [
         test("empty returns error", () => {
             const nothing = test()

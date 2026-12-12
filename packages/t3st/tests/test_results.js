@@ -1,4 +1,4 @@
-module.exports = ({ test, equal, check }) => {
+export default ({ test, equal, check }) => {
     return [
         test("OK test returns it's own description, without error", () => {
             const ok_result = test("my description", () => { })

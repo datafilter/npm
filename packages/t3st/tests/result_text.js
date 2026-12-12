@@ -1,6 +1,6 @@
-module.exports = ({ test, equal, check }) => {
+import { result_text } from '../lib/report.js'
 
-    const { result_text } = require('../lib/report')
+export default ({ test, equal, check }) => {
 
     const nop = () => { }
 

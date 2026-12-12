@@ -1,4 +1,4 @@
-module.exports = ({ throws, equal, check }) => [
+export default ({ throws, equal, check }) => [
 
     // todo move all non-(test, throws, equal ,check) error message tests here.
     // move all (test, throws, equal, check) messages to those files.

@@ -1,4 +1,4 @@
-module.exports = async ({ test, equal, check }) => {
+export default async ({ test, equal, check }) => {
     return [
         await test("Promise is invalid body", () => {
             const invalid = test("invalid", Promise.resolve())

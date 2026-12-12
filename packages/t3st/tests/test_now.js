@@ -1,4 +1,4 @@
-module.exports = ({ test, equal }) => {
+export default ({ test, equal }) => {
     return [
         test("OK test passed with empty body", () => { })
         , test("Function that returns false is OK test", () => false)

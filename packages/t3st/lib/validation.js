@@ -1,3 +1,6 @@
+import path from 'node:path'
+import { flatn, is_plain_object } from './object.js'
+
 class ValidationError extends Error {
     constructor(cause) {
         super(cause)
@@ -27,7 +30,6 @@ const error_origin = (error, origin = []) => {
     const err_stack = stack.split('\n').slice(1)
     // TODO test behaviour if non-standard Error.prototype.stack is undefined
 
-    const path = require('path')
     const path_lib = path.join('t3st', 'lib')
     const path_bin = path.join('t3st', 'bin')
 
@@ -236,7 +238,6 @@ equal.undefined = u => (typeof u === 'undefined')
     ? true
     : (() => { throw new ValidationError(`Evaluation equal.undefined -> ${typeof u} [${quote_wrap(u)}]`) })()
 
-const { flatn, is_plain_object } = require('./object')
 
 const print_table_diff = (a, b) => {
     const has = (obj, prop) => Object.prototype.hasOwnProperty.call(obj, prop)
@@ -278,7 +279,7 @@ const throw_unequal = (a, b) => {
     throw e
 }
 
-module.exports = {
+export {
     test,
     throws,
     equal,

@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-(async () => {
+import path from 'node:path'
+import { readFileSync } from 'node:fs'
+import parse from './parse.js'
+import watch_header from './commands/watch_msg.js'
 
-    const parse = require('./parse')
+;(async () => {
     const conf = parse(process.argv.slice(2))
 
     const nop = () => { }
@@ -22,7 +25,7 @@
     }
 
     if (conf.opt.version) {
-        const pkg = require('../package.json')
+        const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
         console.log(pkg.version)
         return
     }
@@ -30,14 +33,13 @@
     conf.opt.clear && display.clear()
 
     if (conf.arg.watch_mode) {
-        const watch_header = require('./commands/watch_msg')
         console.log(watch_header)
         console.log('-'.repeat(watch_header.length))
     }
 
     if (conf.command.test) {
 
-        const test = require('./commands/test')
+        const { default: test } = await import('./commands/test.js')
 
         const target_dir = conf.arg.dir || 'tests'
         const noisy = conf.opt.noisy || false
@@ -46,16 +48,19 @@
         await test(display, target_dir, noisy, conf.opt.silent, filters)
     }
     else if (conf.command.watch) {
-        require('./commands/watch')(conf)
+        const { default: watch } = await import('./commands/watch.js')
+        watch(conf)
     }
     else if (conf.command.help) {
-        require('./commands/help')(conf.arg.help)
+        const { default: help } = await import('./commands/help.js')
+        help(conf.arg.help)
     }
     else if (conf.command.gen) {
-        require('./commands/gen')(display, conf.arg.gen || conf.arg.ref, conf.opt.ref)
+        const { default: gen } = await import('./commands/gen.js')
+        gen(display, conf.arg.gen || conf.arg.ref, conf.opt.ref)
     }
     else if (conf.command.x) {
-        const cli_path = require('path').join('bin','cli.js')
+        const cli_path = path.join('bin','cli.js')
         console.log(`nodemon -q -x "node ${cli_path} -c --watch_mode=true"`)
     }
 

@@ -102,7 +102,7 @@ const report = ({ results = [], noisy = false, silent = false } = {}) => {
     return `${overview}\n${result_texts.map(r => `\n` + r.message).join('')}${result_texts.length > 10 ? '\n\n' + overview : ''}`
 }
 
-module.exports = {
+export {
     result_text,
     report
 }

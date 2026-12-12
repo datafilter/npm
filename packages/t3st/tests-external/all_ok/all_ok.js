@@ -1,4 +1,4 @@
-module.exports = ({ test, equal, check }) => [
+export default ({ test, equal, check }) => [
     test("ok", () => true),
     test("also ok", () => { equal(1, 1) }),
     test("also ok", () => { check(1, (uno) => uno === 1) }),

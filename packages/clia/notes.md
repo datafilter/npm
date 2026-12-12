@@ -38,12 +38,13 @@ e+f: key-value
 Clone and run tests:
 
 ```bash
-git clone https://github.com/datafilter/clia.git
-cd clia
-npm test
+git clone https://github.com/datafilter/npm.git
+cd npm
+npm ci
+npm test --workspace clia
 ```
 
-Run `npm start` to watch for changes and rerun tests.
+Run `npm start --workspace clia` to watch for changes and rerun tests.
 
 ## design
 

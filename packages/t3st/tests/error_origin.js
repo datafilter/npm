@@ -1,4 +1,4 @@
-module.exports = async ({ test, equal, check }) => [
+export default async ({ test, equal, check }) => [
 
     test("invalid test body type", () => {
         const missing_body = test("_")

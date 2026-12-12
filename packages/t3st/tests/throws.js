@@ -1,6 +1,6 @@
-const { test, throws, equal, check } = require('../lib/validation')
+import { test, throws, equal, check } from '../lib/validation.js'
 
-module.exports = async () => {
+export default async () => {
 
     return [
         test("throws catches error and returns test result", () => {

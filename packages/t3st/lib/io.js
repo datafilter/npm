@@ -1,5 +1,5 @@
-const fs = require('fs')
-const path = require('path')
+import fs from 'node:fs'
+import path from 'node:path'
 
 const walk_dir = (dir) => {
     const sub_paths = fs.statSync(dir).isFile()
@@ -9,6 +9,6 @@ const walk_dir = (dir) => {
     return descendants.length ? descendants : [dir]
 }
 
-const flagExitError = () => require('process').exitCode = 1
+const flagExitError = () => process.exitCode = 1
 
-module.exports = { walk_dir, flagExitError }
+export { walk_dir, flagExitError }

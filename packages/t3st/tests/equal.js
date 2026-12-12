@@ -1,6 +1,6 @@
-module.exports = async ({ test, throws, equal, check }) => {
+export default async ({ test, throws, equal, check }) => {
 
-    // const unit = require('...')
+    // import unit from '...'
 
     const _flatn7 = (obj, flat = Object.create(null), name) =>
         typeof obj === 'object'

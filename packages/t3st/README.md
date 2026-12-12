@@ -10,7 +10,7 @@ A minimal javascript test framework.
 
 # How to use it
 
-Create or navigate to a [Node.js](https://www.w3schools.com/nodejs/nodejs_intro.asp) project directory
+Create or navigate to a project directory using Node.js 22 or later.
 ```
 mkdir my-project
 cd my-project
@@ -19,24 +19,24 @@ npm init -y
 
 Install `t3st` _(optional, but recommended)_
 ```
-npm i -d t3st
+npm i -D t3st
 ```
 
 Generate a test
 ```
 npx t3st gen hello
 ```
-The above command creates a test file `hello.js` similar to this:
+The above command creates a test file `tests/hello.mjs` similar to this:
 ```javascript
-module.exports = async ({ test, throws, equal, check }) => {
+export default async ({ test, throws, equal, check }) => {
 
-    // const unit = require('...')
+    // import unit from './example.mjs'
 
     return [
         test("description", () => {
             equal(2, 1 + 1)
             check(1, 1 + 1, (a, b) => a + b == 3)
-        }),
+        })
         , throws("expects erros to be thrown", () => {
             throw 'uncomment this line to cause failing test'
         })
@@ -56,7 +56,7 @@ Continuously re-run the tests when any code changes
 npx t3st -w
 ```
 
-Edit `tests/hello.js` to see output for failing tests.
+Edit `tests/hello.mjs` to see output for failing tests.
 
 ---
 
@@ -83,11 +83,10 @@ To prevent writing output to the console, use the silent option `-s` or `--silen
 
 To specify a different directory than `$(pwd)/tests` use the `-d` or `--dir` option.
 
- Project [clia](https://www.npmjs.com/package/clia) is an example of how `t3st` can be used on a build server, with this CI/CD [github workflow definition](https://github.com/datafilter/clia/actions/runs/308972687/workflow) and this [package.json](https://github.com/datafilter/clia/blob/master/package.json) config.
 
 ## How it works
 
-`t3st` recursively reads all javascript test files in a directory and imports them.
+`t3st` recursively imports ES module test files. Use `.mjs` or set `"type": "module"` in the nearest `package.json` for `.js` files. CommonJS test files are rejected.
 
 Each test exports a default function, which is invoked with the framework validation functions as arguments.
 
