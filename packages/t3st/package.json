@@ -1,0 +1,36 @@
+{
+  "name": "t3st",
+  "version": "2024.5.28",
+  "description": "A minimal javascript test framework",
+  "files": [
+    "/bin",
+    "/lib",
+    "index.js"
+  ],
+  "main": "index.js",
+  "bin": "./bin/cli.js",
+  "scripts": {
+    "test": "(node bin/cli.js) && (node bin/cli.js --dir tests-external/tests)",
+    "lint": "npx eslint@9 . --ignore-pattern '**/invalid_javascript.js'",
+    "push": "npm run lint && npm run test && git push"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/datafilter/t3st.git"
+  },
+  "keywords": [
+    "testing",
+    "test",
+    "unit testing",
+    "tdd"
+  ],
+  "author": "datafilter",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/datafilter/t3st/issues"
+  },
+  "homepage": "https://github.com/datafilter/t3st#readme",
+  "dependencies": {
+    "clia": "^2020.8.11"
+  }
+}
