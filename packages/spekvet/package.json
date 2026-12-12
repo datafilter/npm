@@ -1,0 +1,27 @@
+{
+  "name": "spekvet",
+  "version": "2026.12.13",
+  "description": "A runtime validation and assertion library for server-side invariants.",
+  "license": "MIT",
+  "keywords": [
+    "spec",
+    "validation",
+    "invariants"
+  ],
+  "type": "module",
+  "main": "./spec.js",
+  "files": [
+    "spec.js",
+    "README.md",
+    "guide.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/datafilter/npm.git",
+    "directory": "packages/spekvet"
+  },
+  "bugs": {
+    "url": "https://github.com/datafilter/npm/issues"
+  },
+  "homepage": "https://github.com/datafilter/npm/tree/main/packages/spekvet#readme"
+}

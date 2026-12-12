@@ -45,6 +45,6 @@ jobs:
           package-manager-cache: false
       - name: Publish new versions of affected workspaces
         env:
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ github.event.forced && '0' || github.event.before }}
           HEAD_SHA: ${{ github.sha }}
         run: node scripts/publish.mjs "$BEFORE" "$HEAD_SHA"
