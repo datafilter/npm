@@ -1,0 +1,38 @@
+{
+  "name": "clia",
+  "version": "2026.12.12",
+  "description": "Command line arguments parser",
+  "scripts": {
+    "test": "node --test",
+    "start": "node --test --watch",
+    "lint": "oxlint ."
+  },
+  "files": [
+    "index.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/datafilter/clia.git"
+  },
+  "keywords": [
+    "cli",
+    "arguments",
+    "parser",
+    "command",
+    "shell"
+  ],
+  "author": "datafilter",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/datafilter/clia/issues"
+  },
+  "homepage": "https://github.com/datafilter/clia#readme",
+  "devDependencies": {
+    "oxlint": "^1.97.0"
+  },
+  "type": "module",
+  "exports": "./index.js",
+  "engines": {
+    "node": ">=22"
+  }
+}
