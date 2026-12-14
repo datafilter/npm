@@ -10,6 +10,9 @@
   ],
   "type": "module",
   "main": "./spec.js",
+  "scripts": {
+    "test": "node --test \"tests/*.js\""
+  },
   "files": [
     "spec.js",
     "README.md",
