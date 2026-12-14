@@ -231,6 +231,21 @@ const api = {
 
 Object.assign(spec, api)
 
+function createAssertion(schema, toError) {
+  if (typeof toError !== 'function') {
+    throw new TypeError('createAssertion requires a toError function.')
+  }
+
+  const compiled = spec(schema)
+  return (input, message) => {
+    const mismatch = compiled.diff(input)
+    if (mismatch !== undefined) {
+      throw toError({ mismatch, input, message: message ?? 'Assertion failed' })
+    }
+    return input
+  }
+}
+
 const internals = {
   typeOf,
   measure,
@@ -245,5 +260,6 @@ const internals = {
 
 export {
   spec,
+  createAssertion,
   internals
 }

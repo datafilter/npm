@@ -7,7 +7,7 @@
 spekvet is a JavaScript library for runtime validation and invariant checking. A spec describes what your code can assume about a value: a name is nonempty, a count is an integer, or a result meets a promised contract.
 
 ```js
-import { spec } from 'spekvet';
+import { createAssertion, spec } from 'spekvet';
 ```
 
 For application use, we recommend importing spekvet into your own validation module and exporting shared specs and helpers from there. This gives you one place to customize domain rules and error handling; see [Custom errors from tags](#custom-errors-from-tags). The direct imports below keep the API examples self-contained.
@@ -73,22 +73,47 @@ A mismatch describes the failed check (`kind`), its requirement (`expected`), an
 
 Both methods run the same checks. Assertion errors retain the mismatch in `cause` and the complete input in `input`; section 8 shows their contents.
 
-
-To throw your own error, handle the mismatch returned by `.diff()`:
+`createAssertion(schema, toError)` accepts a raw schema or an existing spec and resolves it once. It returns an assertion function that takes `(input, message)`.
 
 ```js
-class InvalidInputError extends Error {}
-
-function checked(schema, input) {
-  const mismatch = schema.diff(input);
-  if (mismatch !== undefined) {
-    throw new InvalidInputError('Invalid input.');
+class InvalidRegistrationError extends Error {
+  constructor(message, field) {
+    super(message);
+    if (field !== undefined) {
+      this.field = field;
+    }
   }
-  return input;
+}
+
+const registration = spec({
+  name: spec.string.min(1),
+  password: spec.string.min(12).max(128),
+});
+
+const assertRegistration = createAssertion(
+  registration,
+  ({ mismatch, message }) =>
+    new InvalidRegistrationError(message, mismatch.path?.[0]),
+);
+
+assertRegistration({ name: 'Ada', password: 'short' }, 'Invalid registration');
+```
+
+The assertion returns the original input on success. On a mismatch, it passes `{ mismatch, input, message }` to the factory and throws the returned error as-is. The factory can choose which diagnostics to keep. `input` is the complete asserted value and `mismatch.input` is the value at the failing check. The message defaults to `'Assertion failed'` when omitted or nullish. An empty string is preserved. Exceptions from predicates and lazy resolvers propagate unchanged.
+
+When rejection is an expected outcome, use `.diff()` to return an application-defined result.
+
+```js
+function checkRegistration(input) {
+  const mismatch = registration.diff(input);
+  if (mismatch !== undefined) {
+    return { ok: false, error: 'Invalid registration' };
+  }
+  return { ok: true, value: input };
 }
 ```
 
-This helper returns the original input on success. For reusable tag-to-error mappings or a factory that classifies all failures at a particular boundary, see [Custom errors from tags](#custom-errors-from-tags). Factories can use mismatch diagnostics or ignore them; a web application's error boundary can serialize its custom errors into problem+json responses.
+See [Custom errors from tags](#custom-errors-from-tags) for reusable mappings from failed rules to application errors.
 
 Specs only check values. Keep parsing and transformation in your domain models or explicit caller functions, where input assumptions and conversion order remain visible. Validation should expose a broken contract rather than silently repair it.
 
@@ -923,6 +948,21 @@ Patterns for checking untrusted data with trusted specs. Each main pattern stand
 ### Sensitive values in errors
 
 A custom assertion message does not hide the asserted input. `.assert()` attaches the complete value to `error.input` and its mismatch to `error.cause`. Both are enumerable: a password can reach logs even when a different field failed.
+
+Use `createAssertion` with a factory that returns a fixed error when the input contains secrets.
+
+```js
+import { createAssertion, spec } from 'spekvet';
+
+const requireRegistration = createAssertion(
+  { name: spec.string.min(1), password: spec.string.min(12).max(128) },
+  () => new Error('Invalid registration'),
+);
+
+requireRegistration({ name: 'Ada', password: 'short' });
+```
+
+The error carries the fixed message. The factory receives the complete input and mismatch, so select any diagnostics you want to expose explicitly.
 
 Check the password separately with `.diff()`, then assert only the fields that are acceptable in diagnostics:
 

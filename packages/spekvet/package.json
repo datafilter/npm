@@ -1,6 +1,6 @@
 {
   "name": "spekvet",
-  "version": "2026.12.13",
+  "version": "2026.12.14",
   "description": "A runtime validation and assertion library for server-side invariants.",
   "license": "MIT",
   "keywords": [

@@ -44,7 +44,7 @@ reserve({ name: 'Ada', seats: 0 });
 Error: Invalid booking
 ```
 
-Use `.diff()` to inspect a failure or construct your own error: it returns `undefined` on success or a mismatch on failure.
+`.diff()` returns `undefined` on success or a mismatch you can inspect and handle on failure.
 
 ```javascript
 booking.diff({ name: 'Ada', seats: 0 });
@@ -56,22 +56,22 @@ booking.diff({ name: 'Ada', seats: 0 });
 
 The mismatch identifies the failed check, its requirement, and the failing value. Its path locates that value inside the original input. The optional second arguments have different meanings: `.assert(input, message)` sets the error message; `.diff(input, tag)` supplies a fallback diagnostic tag.
 
-
-To throw your own error, handle the mismatch returned by `.diff()`:
+Use `createAssertion(schema, toError)` when the application defines the error for a failed contract.
 
 ```js
-class InvalidInputError extends Error {}
+import { createAssertion, spec } from 'spekvet';
 
-function checked(schema, input) {
-  const mismatch = schema.diff(input);
-  if (mismatch !== undefined) {
-    throw new InvalidInputError('Invalid input.');
-  }
-  return input;
-}
+class InvalidRegistrationError extends Error {}
+
+const assertRegistration = createAssertion(
+  { name: spec.string.min(1), password: spec.string.min(12).max(128) },
+  () => new InvalidRegistrationError('Invalid registration'),
+);
+
+assertRegistration({ name: 'Ada', password: 'a long passphrase' });
 ```
 
-This helper returns the original input on success. For reusable tag-to-error mappings or a factory that classifies all failures at a particular boundary, see [Custom errors from tags](./guide.md#custom-errors-from-tags). Factories can use mismatch diagnostics or ignore them; a web application's error boundary can serialize its custom errors into problem+json responses.
+The assertion returns the original input on success. On a mismatch, it throws the error returned by your factory. See [Custom errors from tags](./guide.md#custom-errors-from-tags) for reusable mappings from failed rules to application errors.
 
 ## Check a monitoring station
 
