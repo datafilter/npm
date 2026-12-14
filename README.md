@@ -4,7 +4,7 @@
 - [spekvet](packages/spekvet) validates JavaScript values and checks runtime invariants.
 - [t3st](packages/t3st) runs ES module tests.
 
-Use Node.js 22 or later. Run `npm ci`, `npm test`, and `npm run lint` from the repository root.
+Use Node.js 22 or later. Run `npm ci`, `npm test`, and `npm run lint` from the repository root. The test command also packs and installs Spekvet offline and checks its public entry point. Run `npm run test:spekvet-package` to check just the package.
 
 ## Publishing
 
