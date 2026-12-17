@@ -1,7 +1,7 @@
 {
   "name": "t3st",
   "version": "2026.12.13",
-  "description": "A minimal javascript test framework",
+  "description": "A minimal ECMAScript test framework",
   "files": [
     "/bin",
     "/lib",

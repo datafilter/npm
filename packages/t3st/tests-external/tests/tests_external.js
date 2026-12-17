@@ -48,7 +48,7 @@ export default async (framework) => {
             check(output, o => !o.includes("Possible missing 'await' statement before an async test"))
             check(output, o => o.includes('async_without_await.js'))
         })
-        , throws("invalid javascript in file gives details", () => {
+        , throws("invalid ECMAScript in file gives details", () => {
             const _na = t3st('--dir', directory('error_in_file'))
         }, (err) => {
             equal(err.status, 1)
@@ -57,7 +57,7 @@ export default async (framework) => {
             check(output, o => o.includes('exception occurred *outside* of tests'))
             check(output, o => o.includes('SyntaxError:'))
 
-            const path_error_file = path.join('tests-external', 'error_in_file', 'invalid_javascript.js')
+            const path_error_file = path.join('tests-external', 'error_in_file', 'invalid_ecmascript.js')
 
             check(output, o => o.includes(`${path_error_file}`))
         })

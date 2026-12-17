@@ -1,6 +1,6 @@
 # spekvet
 
-Spekvet checks runtime contracts in JavaScript. Combine types, shapes, and predicates to express rules such as `used <= capacity` and check them at the boundary where your code relies on them.
+Spekvet checks runtime contracts in ECMAScript. Combine types, shapes, and predicates to express rules such as `used <= capacity` and check them at the boundary where your code relies on them.
 
 ```sh
 npm install spekvet

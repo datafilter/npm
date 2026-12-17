@@ -4,7 +4,7 @@
 
 ## Tour
 
-spekvet is a JavaScript library for runtime validation and invariant checking. A spec describes what your code can assume about a value: a name is nonempty, a count is an integer, or a result meets a promised contract.
+spekvet is an ECMAScript library for runtime validation and invariant checking. A spec describes what your code can assume about a value: a name is nonempty, a count is an integer, or a result meets a promised contract.
 
 ```js
 import { createAssertion, spec } from 'spekvet';
@@ -266,7 +266,7 @@ const validDate = date.and(value => Number.isFinite(value.getTime()));
 [undefined, 'predicate']
 ```
 
-The instance check protects the `getTime()` call. Predicates must support `String(predicate)` for their diagnostic description; custom string representations are captured once during construction, and conversion errors propagate then. Async predicates and Promise-returning functions are unsupported. Predicates must return a synchronous truthy/falsy result: promises are not awaited or rejected, and their truthiness incorrectly accepts input even if they resolve to `false`. Perform asynchronous work in application code and await its result separately. Exceptions propagate unchanged. Predicates are ordinary JavaScript, so they remain responsible for side effects and execution cost.
+The instance check protects the `getTime()` call. Predicates must support `String(predicate)` for their diagnostic description; custom string representations are captured once during construction, and conversion errors propagate then. Async predicates and Promise-returning functions are unsupported. Predicates must return a synchronous truthy/falsy result: promises are not awaited or rejected, and their truthiness incorrectly accepts input even if they resolve to `false`. Perform asynchronous work in application code and await its result separately. Exceptions propagate unchanged. Predicates are ordinary ECMAScript, so they remain responsible for side effects and execution cost.
 
 ### 4. Set bounds and exact measurements
 
@@ -593,7 +593,7 @@ The meaning of `expected` depends on the failed check:
 
 ### 9. Make object policies explicit
 
-Shape checks use ordinary JavaScript property lookup. Inherited input properties can satisfy a requirement:
+Shape checks use ordinary ECMAScript property lookup. Inherited input properties can satisfy a requirement:
 
 ```js
 const person = spec({ name: spec.string });
@@ -1062,7 +1062,7 @@ profileRequest.diff({ name: 'Ada', admin: true });
 
 The prototype check accepts this realm's `Object.prototype` or a null prototype. The ownership check prevents inherited values from satisfying `name`; the key check rejects any other own key, including symbols and non-enumerable keys.
 
-These are boundary policies, not sandboxing. Getters and proxy traps can execute during property reads, prototype inspection, or key enumeration. Use controlled data records at the boundary; a plain-object check alone does not establish that arbitrary JavaScript objects are safe. Shape schemas themselves include inherited enumerable string keys and ignore symbol keys, so keep schemas application-owned.
+These are boundary policies, not sandboxing. Getters and proxy traps can execute during property reads, prototype inspection, or key enumeration. Use controlled data records at the boundary; a plain-object check alone does not establish that arbitrary ECMAScript objects are safe. Shape schemas themselves include inherited enumerable string keys and ignore symbol keys, so keep schemas application-owned.
 
 ### Bounding validation work
 

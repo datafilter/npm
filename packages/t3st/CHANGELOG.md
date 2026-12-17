@@ -25,7 +25,7 @@
 
 ## 2020.10.24
 
-* **f** Add jsmodule function to import javascript modules that have .js extension
+* **f** Add jsmodule function to import ECMAScript modules that have .js extension
 
 ## 2020.10.19
 
@@ -45,7 +45,7 @@
 ### 2020.10.16
 
 * **x** Unhandled promise rejection sets non-zero exit code
-* **x** Fix to display details when javascript error in file
+* **x** Fix to display details when a file contains an ECMAScript error
 * **m** Improve check function output
 
 ### 2020.10.14

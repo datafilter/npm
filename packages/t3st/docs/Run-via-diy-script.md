@@ -12,7 +12,7 @@ Eg. `test.mjs` and `/tests` in this quickstart. (Choose other names if you like)
 
 Put this in a new file called `test.mjs`
 
-```javascript
+```js
 import { run } from 't3st'
 await run({ test_dir: './tests' })
 ```
@@ -26,7 +26,7 @@ mkdir tests
 
 Paste this code into a new file under `tests/demo.mjs`:
 
-```javascript
+```js
 export default async ({ test, equal, check }) => [
     test("hello world", () => equal(1 > 0, true))
     , test("equal compares values with ===", () => {

@@ -1,5 +1,5 @@
 {
-  "ignorePatterns": ["**/invalid_javascript.js", "**/commonjs/**"],
+  "ignorePatterns": ["**/invalid_ecmascript.js", "**/commonjs/**"],
   "categories": { "correctness": "off" },
   "rules": {
     "no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],

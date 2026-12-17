@@ -1,7 +1,7 @@
 const usage =
     `Usage:	t3st [COMMAND] [OPTIONS]
 
-A minimal javascript test framework
+A minimal ECMAScript test framework
 
 ['clear', 'dir', 'filter', 'gen', 'help', 'noisy', 'ref', 'silent', 'test', 'version', 'watch']
 

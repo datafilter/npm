@@ -1,7 +1,7 @@
 
 ## What is it ?
 
-A minimal javascript test framework.
+A minimal ECMAScript test framework.
 
 * Concise output by default
 * Command line interface with watch mode
@@ -27,7 +27,7 @@ Generate a test
 npx t3st gen hello
 ```
 The above command creates a test file `tests/hello.mjs` similar to this:
-```javascript
+```js
 export default async ({ test, throws, equal, check }) => {
 
     // import unit from './example.mjs'

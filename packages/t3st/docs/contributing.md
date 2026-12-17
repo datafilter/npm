@@ -33,13 +33,13 @@ This makes the codebase quite flexible, and it should be easy if you wanted to p
 There are no truthy assertions.
 
 Fuzzy assumptions can be explicitly stated with existing methods:
-```javascript
+```js
 test(`5 and '5' are basically the same thing`, 5 == '5')
 ```
 
 You can create and use your own fuzzy assertion functions if you want:
 
-```javascript
+```js
 const truthy = (something) => equal(true, !!something)
 const truthy_equal = (assumption, expected) => equal(true, assumption == expected)
 ```
